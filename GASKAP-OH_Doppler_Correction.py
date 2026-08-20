@@ -85,11 +85,8 @@ obs_start_mjd = obs_time.mjd
 
 obs_duration_hours = Obs_duration / 3600.0
 
-max_hour = int(obs_duration_hours + 0.5)
-time_offsets = np.arange(0, max_hour + 1) / 24.0
-
-#print("\nTime offsets used (hours):")
-#print(np.arange(0, max_hour + 1))
+n_intervals = max(1, int(np.ceil(obs_duration_hours)))
+time_offsets = np.linspace(0, obs_duration_hours, n_intervals + 1) / 24.0
 
 ################################################################################
 #################  velocity correction code:
